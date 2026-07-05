@@ -3,6 +3,22 @@ import asyncio
 from telegram import Update
 from telegram.ext import Application, CommandHandler, MessageHandler, filters, ContextTypes
 import yt_dlp
+import os
+import threading
+from http.server import BaseHTTPRequestHandler, HTTPServer
+
+class DummyHandler(BaseHTTPRequestHandler):
+    def do_GET(self):
+        self.send_response(200)
+        self.end_headers()
+        self.wfile.write(b"Bot is alive!")
+
+def run_dummy_server():
+    port = int(os.environ.get("PORT", 8080))
+    server = HTTPServer(("0.0.0.0", port), DummyHandler)
+    server.serve_forever()
+
+threading.Thread(target=run_dummy_server, daemon=True).start()
 
 # Твой токен уже на месте!
 TOKEN = "8890707320:AAGrx2n75cSUeRGkP8sWv3DGj3WAdF1s8wA"
@@ -62,4 +78,4 @@ def main():
     application.run_polling()
 
 if __name__ == '__main__':
-    main()
+    main() 

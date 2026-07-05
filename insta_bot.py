@@ -21,7 +21,7 @@ def run_dummy_server():
 threading.Thread(target=run_dummy_server, daemon=True).start()
 
 # Твой токен уже на месте!
-TOKEN = "8890707320:AAGrx2n75cSUeRGkP8sWv3DGj3WAdF1s8wA"
+TOKEN = "8890707320:AAFL9KvCzza2seZn7pHIp8VesPsw-KiJFCM"
 
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
     await update.message.reply_text(
